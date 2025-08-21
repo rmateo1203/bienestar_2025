@@ -20,6 +20,10 @@ from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from django.conf import settings
 from django.conf.urls.static import static
 
+admin.site.site_header = "Administración de Bienestar"
+admin.site.site_title = "Bienestar Admin"
+admin.site.index_title = "Panel de administración"
+
 urlpatterns = [
 	path('admin/', admin.site.urls),
 	# API schema

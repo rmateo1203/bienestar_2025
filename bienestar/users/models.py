@@ -13,8 +13,8 @@ class User(AbstractUser):
 		NURSE = "NURSE", "Enfermería"
 		GUEST = "GUEST", "Invitado"
 
-	role = models.CharField(max_length=20, choices=Role.choices, default=Role.GUEST)
-	phone_number = models.CharField(max_length=20, blank=True)
+	role = models.CharField("rol", max_length=20, choices=Role.choices, default=Role.GUEST)
+	phone_number = models.CharField("teléfono", max_length=20, blank=True)
 	# Optional organization relationships, to be linked later to hospitals
 	default_hospital = models.ForeignKey(
 		"hospitals.Hospital",
@@ -22,6 +22,7 @@ class User(AbstractUser):
 		null=True,
 		blank=True,
 		related_name="default_users",
+		verbose_name="hospital por defecto",
 	)
 
 	class Meta:
